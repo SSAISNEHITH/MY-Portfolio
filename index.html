@@ -1,272 +1,882 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S SAI SNEHITH | Portfolio</title>
+    <title>S SAI SNEHITH | Computer Science Engineering & Java Developer Portfolio</title>
+    
+    <!-- Meta SEO Tags -->
+    <meta name="description" content="Portfolio of S SAI SNEHITH - Computer Science Engineering Student & Java Developer passionate about building robust web applications, data analytics, and impactful software solutions.">
+    <meta name="keywords" content="Sai Snehith, S SAI SNEHITH, Java Developer, Full Stack Developer, Computer Science, MTIET, Software Engineer, Portfolio">
+    <meta name="author" content="S SAI SNEHITH">
+
+    <!-- Open Graph / Social Media Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="S SAI SNEHITH | Portfolio">
+    <meta property="og:description" content="Explore projects, technical skills, certifications, and educational background of S SAI SNEHITH.">
+    <meta property="og:image" content="profile.jpg">
+
+    <!-- Google Fonts (Outfit, Plus Jakarta Sans, JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <h2 class="logo">S SAI SNEHITH</h2>
 
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#platforms">Platforms</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <!-- Accessible Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Ambient Glowing Background Orbs -->
+    <div class="ambient-glow" aria-hidden="true">
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+        <div class="ambient-orb ambient-orb-3"></div>
+    </div>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="container">
+            <nav aria-label="Main Navigation">
+                <a href="#" class="logo" aria-label="S SAI SNEHITH Home">
+                    <span class="logo-badge">&lt;/&gt;</span>
+                    <span>S SAI SNEHITH</span>
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#certificates">Certificates</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#vibe-projects">Vibe Coded</a></li>
+                    <li><a href="#platforms">Platforms</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme" title="Toggle Theme">
+                        ☀️
+                    </button>
+                    <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
     </header>
 
-    <section class="hero">
+    <!-- Main Content -->
+    <main id="main-content">
 
-        <div class="hero-inner">
-            <div class="hero-image">
-                <img src="profile.jpg" alt="Sai Snehith profile picture">
-            </div>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        
+                        <div class="status-badge">
+                            <span class="status-dot"></span>
+                            <span>Available for Opportunities & Internships</span>
+                        </div>
 
-            <div class="hero-content">
+                        <h1>Hello, I'm <br><span class="gradient-text">S SAI SNEHITH</span></h1>
 
-                <h1>Hello, I'm <span>S SAI SNEHITH</span></h1>
+                        <div class="hero-subtitle">
+                            <span>Computer Science Engineering Student &amp;</span>
+                            <span class="gradient-text" id="typingTarget">Java Developer</span>
+                            <span class="typing-cursor" aria-hidden="true"></span>
+                        </div>
 
-                <h3>Computer Science Engineering Student & Java Developer</h3>
+                        <p class="hero-description">
+                            Passionate about software development, Java programming,
+                            web technologies, and building impactful solutions.
+                            Dedicated to continuous learning and creating projects
+                            that solve real-world problems.
+                        </p>
 
-                <p>
-                    Passionate about software development, Java programming,
-                    web technologies, and building impactful solutions.
-                    Dedicated to continuous learning and creating projects
-                    that solve real-world problems.
-                </p>
+                        <div class="hero-cta">
+                            <a href="#projects" class="btn btn-primary">
+                                <span>Explore Projects</span>
+                                <span aria-hidden="true">→</span>
+                            </a>
+                            <a href="#contact" class="btn btn-secondary">
+                                <span>Get In Touch</span>
+                                <span aria-hidden="true">✉️</span>
+                            </a>
+                            <a href="#certificates" class="btn btn-secondary">
+                                <span>View Certificates</span>
+                                <span aria-hidden="true">📜</span>
+                            </a>
+                        </div>
 
-                <a href="#contact" class="btn">Get In Touch</a>
+                        <!-- Quick Stats Bar -->
+                        <div class="quick-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">8.72 <span class="highlight">★</span></span>
+                                <span class="stat-label">B.Tech CGPA</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">6<span class="highlight">+</span></span>
+                                <span class="stat-label">Certifications</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">4<span class="highlight">+</span></span>
+                                <span class="stat-label">Total Projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">4<span class="highlight">+</span></span>
+                                <span class="stat-label">Coding Hubs</span>
+                            </div>
+                        </div>
 
-            </div>
-        </div>
+                    </div>
 
-    </section>
+                    <!-- Profile Visual with Interactive 3D Frame & Glow -->
+                    <div class="hero-visual">
+                        <div class="profile-card-wrapper">
+                            <div class="profile-glow-ring" aria-hidden="true"></div>
+                            
+                            <div class="profile-frame">
+                                <img src="profile.jpg" alt="Sai Snehith profile picture" class="profile-img" loading="eager">
+                            </div>
 
-    <section id="about" class="section">
-
-        <h2>About Me</h2>
-
-        <p>
-            I am currently pursuing a Bachelor of Technology in Computer Science
-            and Engineering at Mother Theresa Institute of Engineering and Technology.
-            With a strong foundation in Java, JDBC, MySQL, HTML, and CSS,
-            I enjoy developing applications that improve efficiency and user experience.
-        </p>
-
-        <div class="highlight-grid">
-            <div class="highlight-card">
-                <h3>Strong Fundamentals</h3>
-                <ul>
-                    <li>Building clean, maintainable solutions with Java and web technologies.</li>
-                    <li>Java full stack and Python full stack development experience.</li>
-                </ul>
-            </div>
-
-            <div class="highlight-card">
-                <h3>Team Leadership</h3>
-                <ul>
-                    <li>Hackathon lead.</li>
-                    <li>Event Host for Couple of Events.</li>
-                    <li>NSS student at college.</li>
-                    <li>SPL at intermediate under team leadership.</li>
-                    <li>Class representative.</li>
-                </ul>
-            </div>
-
-            <div class="highlight-card">
-                <h3>Career Growth</h3>
-                <ul>
-                    <li>Committed to learning fast and delivering projects that add value.</li>
-                    <li>Focused on applying data analytics and full-stack development skills.</li>
-                </ul>
-            </div>
-        </div>
-
-    </section>
-
-    <section id="skills" class="section">
-
-        <h2>Technical Skills</h2>
-
-        <div class="cards">
-
-            <div class="card">Java</div>
-            <div class="card">JDBC</div>
-            <div class="card">HTML</div>
-            <div class="card">CSS</div>
-            <div class="card">Python</div>
-            <div class="card">MySQL</div>
-            <div class="card">Git</div>
-            <div class="card">GitHub</div>
-
-        </div>
-
-    </section>
-
-    <section id="education" class="section">
-
-        <h2>Education</h2>
-
-        <div class="edu-grid">
-            <div class="edu-card">
-                <div class="edu-meta">
-                    <div>
-                        <h3>B.Tech - Computer Science & Engineering</h3>
-                        <p>Mother Theresa Institute of Engineering and Technology</p>
+                            <div class="floating-pill floating-pill-1">
+                                <span>☕</span>
+                                <span>Java &amp; JDBC</span>
+                            </div>
+                            <div class="floating-pill floating-pill-2">
+                                <span>🐍</span>
+                                <span>Python &amp; Analytics</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="edu-details">
-                    <p>2024 - 2028 • CGPA: 8.72</p>
-                </div>
             </div>
+        </section>
 
-            <div class="edu-card">
-                <div class="edu-meta">
-                    <div>
-                        <h3>Intermediate</h3>
-                        <p>Mother Theresa Junior College</p>
+        <!-- About Me Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Who I Am</span>
+                    <h2 class="section-title">About Me</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-intro-card">
+                        <p class="about-intro-text">
+                            I am currently pursuing a Bachelor of Technology in Computer Science
+                            and Engineering at <strong>Mother Theresa Institute of Engineering and Technology</strong>.
+                            With a strong foundation in <strong>Java, JDBC, MySQL, HTML, and CSS</strong>,
+                            I enjoy developing applications that improve efficiency and user experience.
+                        </p>
+                    </div>
+
+                    <div class="highlight-cards">
+                        
+                        <!-- Card 1: Strong Fundamentals -->
+                        <div class="modern-card">
+                            <div class="card-icon-box" aria-hidden="true">⚡</div>
+                            <h3 class="card-title">Strong Fundamentals</h3>
+                            <ul class="feature-list">
+                                <li>Building clean, maintainable solutions with Java and web technologies.</li>
+                                <li>Java full stack and Python full stack development experience.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Card 2: Team Leadership -->
+                        <div class="modern-card">
+                            <div class="card-icon-box" aria-hidden="true">🤝</div>
+                            <h3 class="card-title">Team Leadership</h3>
+                            <ul class="feature-list">
+                                <li>Hackathon lead.</li>
+                                <li>Event Host for Couple of Events.</li>
+                                <li>NSS student at college.</li>
+                                <li>SPL at intermediate under team leadership.</li>
+                                <li>Class representative.</li>
+                            </ul>
+                            <div class="leadership-pills">
+                                <span class="lead-pill">Hackathon Lead</span>
+                                <span class="lead-pill">Event Host</span>
+                                <span class="lead-pill">NSS Volunteer</span>
+                                <span class="lead-pill">SPL Leader</span>
+                                <span class="lead-pill">Class Rep</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Career Growth -->
+                        <div class="modern-card">
+                            <div class="card-icon-box" aria-hidden="true">🚀</div>
+                            <h3 class="card-title">Career Growth</h3>
+                            <ul class="feature-list">
+                                <li>Committed to learning fast and delivering projects that add value.</li>
+                                <li>Focused on applying data analytics and full-stack development skills.</li>
+                            </ul>
+                        </div>
+
                     </div>
                 </div>
-                <div class="edu-details">
-                    <p>Percentage: 88.2%</p>
-                </div>
             </div>
+        </section>
 
-            <div class="edu-card">
-                <div class="edu-meta">
-                    <div>
-                        <h3>SSC</h3>
-                        <p>Sri Sarada English Medium High School-Palamaneru</p>
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Tech Stack</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                    <p class="section-subtitle">Core programming languages, backend frameworks, database systems, and developer tools in my workflow.</p>
+                </div>
+
+                <!-- Skill Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-filter="all">All Skills</button>
+                    <button class="tab-btn" data-filter="languages">Languages</button>
+                    <button class="tab-btn" data-filter="web-db">Web &amp; Databases</button>
+                    <button class="tab-btn" data-filter="tools">Tools &amp; VCS</button>
+                </div>
+
+                <div class="skills-grid">
+                    
+                    <div class="skill-card" data-category="languages">
+                        <div class="skill-icon-wrapper">☕</div>
+                        <div class="skill-info">
+                            <span class="skill-name">Java</span>
+                            <span class="skill-category">Core OOP &amp; Logic</span>
+                        </div>
                     </div>
+
+                    <div class="skill-card" data-category="web-db">
+                        <div class="skill-icon-wrapper">🔌</div>
+                        <div class="skill-info">
+                            <span class="skill-name">JDBC</span>
+                            <span class="skill-category">Database Connectivity</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" data-category="web-db">
+                        <div class="skill-icon-wrapper">🌐</div>
+                        <div class="skill-info">
+                            <span class="skill-name">HTML</span>
+                            <span class="skill-category">Semantic Structure</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" data-category="web-db">
+                        <div class="skill-icon-wrapper">🎨</div>
+                        <div class="skill-info">
+                            <span class="skill-name">CSS</span>
+                            <span class="skill-category">Responsive Styling</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" data-category="languages">
+                        <div class="skill-icon-wrapper">🐍</div>
+                        <div class="skill-info">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-category">Scripting &amp; Analytics</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" data-category="web-db">
+                        <div class="skill-icon-wrapper">🗄️</div>
+                        <div class="skill-info">
+                            <span class="skill-name">MySQL</span>
+                            <span class="skill-category">Relational Databases</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" data-category="tools">
+                        <div class="skill-icon-wrapper">🌿</div>
+                        <div class="skill-info">
+                            <span class="skill-name">Git</span>
+                            <span class="skill-category">Version Control</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" data-category="tools">
+                        <div class="skill-icon-wrapper">🐙</div>
+                        <div class="skill-info">
+                            <span class="skill-name">GitHub</span>
+                            <span class="skill-category">Code Collaboration</span>
+                        </div>
+                    </div>
+
                 </div>
-                <div class="edu-details">
-                    <p>Percentage: 91.1%</p>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Academic Journey</span>
+                    <h2 class="section-title">Education</h2>
+                    <p class="section-subtitle">Consistent academic excellence and active student leadership across institutions.</p>
+                </div>
+
+                <div class="timeline">
+                    
+                    <!-- Item 1: B.Tech -->
+                    <div class="timeline-item">
+                        <div class="timeline-node" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3 class="timeline-title">B.Tech - Computer Science &amp; Engineering</h3>
+                                <span class="timeline-badge">2024 - 2028</span>
+                            </div>
+                            <p class="timeline-institution">Mother Theresa Institute of Engineering and Technology</p>
+                            <div class="timeline-score">
+                                <span>🎯 CGPA: <strong>8.72</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Intermediate -->
+                    <div class="timeline-item">
+                        <div class="timeline-node" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3 class="timeline-title">Intermediate</h3>
+                                <span class="timeline-badge">Higher Secondary</span>
+                            </div>
+                            <p class="timeline-institution">Mother Theresa Junior College</p>
+                            <div class="timeline-score">
+                                <span>📊 Percentage: <strong>88.2%</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: SSC -->
+                    <div class="timeline-item">
+                        <div class="timeline-node" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3 class="timeline-title">SSC</h3>
+                                <span class="timeline-badge">Secondary School</span>
+                            </div>
+                            <p class="timeline-institution">Sri Sarada English Medium High School-Palamaneru</p>
+                            <div class="timeline-score">
+                                <span>🏆 Percentage: <strong>91.1%</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
+        </section>
 
-    </section>
+        <!-- Certificates Section -->
+        <section id="certificates" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Accreditations</span>
+                    <h2 class="section-title">Certificates &amp; Internships</h2>
+                    <p class="section-subtitle">Industry-recognized professional certifications from NPTEL, IITs, AICTE, and global organizations.</p>
+                </div>
 
-    <section id="certificates" class="section">
+                <div class="certificates-grid">
+                    
+                    <!-- Cert 1: Java Full Stack -->
+                    <div class="cert-card">
+                        <div class="cert-top">
+                            <div class="cert-badges">
+                                <span class="cert-issuer">AICTE / EduSkills</span>
+                                <span class="cert-grade-tag">Grade 'O' (Outstanding)</span>
+                            </div>
+                            <h3 class="cert-title">Java Full Stack Developer Internship</h3>
+                            <p class="cert-desc">
+                                A 10-week intensive program focusing on <strong>full-stack web architecture</strong>. Earned an '<strong>O</strong>' (Outstanding) grade for mastering both front-end (<i>HTML/CSS</i>) and back-end technologies (<i>Java, Servlets, JDBC</i>) to build dynamic, data-driven web applications.
+                            </p>
+                        </div>
+                        <div class="cert-actions">
+                            <button class="btn btn-primary btn-sm preview-cert-btn" data-pdf="JavaFullStackDevelopment.pdf" data-title="Java Full Stack Developer Internship Certificate">
+                                <span>Preview</span>
+                                <span aria-hidden="true">👁️</span>
+                            </button>
+                            <a href="JavaFullStackDevelopment.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                                <span>Open PDF</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
 
-        <h2>Certificates</h2>
+                    <!-- Cert 2: Python Fullstack -->
+                    <div class="cert-card">
+                        <div class="cert-top">
+                            <div class="cert-badges">
+                                <span class="cert-issuer">AICTE / EduSkills</span>
+                                <span class="cert-grade-tag">Grade 'E' (Excellent)</span>
+                            </div>
+                            <h3 class="cert-title">Python Fullstack Developer Internship</h3>
+                            <p class="cert-desc">
+                                A 10-week intensive program focusing on <strong>full-stack web architecture</strong>. Earned an '<strong>E</strong>' (Excellent) grade for mastering both front-end (<i>Fundamentals</i>) and back-end technologies using Python to design, develop, and deploy dynamic, data-driven web applications.
+                            </p>
+                        </div>
+                        <div class="cert-actions">
+                            <button class="btn btn-primary btn-sm preview-cert-btn" data-pdf="PythonFullStackDevelopment.pdf" data-title="Python Fullstack Developer Internship Certificate">
+                                <span>Preview</span>
+                                <span aria-hidden="true">👁️</span>
+                            </button>
+                            <a href="PythonFullStackDevelopment.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                                <span>Open PDF</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
 
-        <div class="certificate-grid">
-            <div class="project-card">
-                <h3>Java Full Stack Developer Internship</h3>
-                <p>Certificate from AICTE/Eduskills.</p><br>
-                <p>A 10-week intensive program focusing on <b>full-stack web architecture</b>. Earned an '<b>O</b>' (Outstanding) grade for mastering both front-end (<I>HTML/CSS</I>) and back-end technologies (<I>Java, Servlets, JDBC</I>) to build dynamic, data-driven web applications.</p>
-                <a href="JavaFullStackDevelopment.pdf" class="link-btn" target="_blank">Open Certificate</a>
+                    <!-- Cert 3: Joy of Computing Python -->
+                    <div class="cert-card">
+                        <div class="cert-top">
+                            <div class="cert-badges">
+                                <span class="cert-issuer">NPTEL / IIT Madras</span>
+                                <span class="cert-grade-tag">Elite + Silver (75%)</span>
+                            </div>
+                            <h3 class="cert-title">The Joy of Computing Using Python</h3>
+                            <p class="cert-desc">
+                                A comprehensive 12-week certification program focused on <strong>foundational Python programming and algorithmic thinking</strong>. Achieved an '<strong><i>Elite</i></strong>' + '<strong><i>Silver</i></strong>' certification status with a <strong>75%</strong> consolidated score, demonstrating strong proficiency in computational problem-solving and developing Python-based software solutions.
+                            </p>
+                        </div>
+                        <div class="cert-actions">
+                            <button class="btn btn-primary btn-sm preview-cert-btn" data-pdf="TheJoyOfComputingWithPython.pdf" data-title="The Joy of Computing Using Python Certificate">
+                                <span>Preview</span>
+                                <span aria-hidden="true">👁️</span>
+                            </button>
+                            <a href="TheJoyOfComputingWithPython.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                                <span>Open PDF</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cert 4: Data Analytics Python -->
+                    <div class="cert-card">
+                        <div class="cert-top">
+                            <div class="cert-badges">
+                                <span class="cert-issuer">NPTEL / IIT Roorkee</span>
+                                <span class="cert-grade-tag">Verified Completion</span>
+                            </div>
+                            <h3 class="cert-title">Data Analytics with Python</h3>
+                            <p class="cert-desc">
+                                A comprehensive 12-week certification program focusing on data manipulation, statistical analysis, and visualization. Successfully completed the course, demonstrating practical proficiency in leveraging Python to process complex datasets and extract actionable analytical insights.
+                            </p>
+                        </div>
+                        <div class="cert-actions">
+                            <button class="btn btn-primary btn-sm preview-cert-btn" data-pdf="DataAnalyticswithPython.pdf" data-title="Data Analytics with Python Certificate">
+                                <span>Preview</span>
+                                <span aria-hidden="true">👁️</span>
+                            </button>
+                            <a href="DataAnalyticswithPython.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                                <span>Open PDF</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cert 5: Employability Skills -->
+                    <div class="cert-card">
+                        <div class="cert-top">
+                            <div class="cert-badges">
+                                <span class="cert-issuer">AICTE / Wadhwani Foundation</span>
+                                <span class="cert-grade-tag">Grade 'O' (Outstanding)</span>
+                            </div>
+                            <h3 class="cert-title">Employability Skill Job Ready Virtual Internship</h3>
+                            <p class="cert-desc">
+                                A 10-week intensive program focused on <strong>Essential Workplace Readiness and Professional development</strong>. Earned an '<strong>O</strong>' (<i>Outstanding</i>) grade for mastering <i>core employability skills, including effective corporate communication, problem-solving, teamwork, and professional etiquette, demonstrating strong preparedness for industry roles</i>.
+                            </p>
+                        </div>
+                        <div class="cert-actions">
+                            <button class="btn btn-primary btn-sm preview-cert-btn" data-pdf="Employability SkillJob Ready Virtual Internship.pdf" data-title="Employability Skill Job Ready Certificate">
+                                <span>Preview</span>
+                                <span aria-hidden="true">👁️</span>
+                            </button>
+                            <a href="Employability SkillJob Ready Virtual Internship.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                                <span>Open PDF</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cert 6: Android Developer -->
+                    <div class="cert-card">
+                        <div class="cert-top">
+                            <div class="cert-badges">
+                                <span class="cert-issuer">AICTE / Google for Developers</span>
+                                <span class="cert-grade-tag">Grade 'O' (Outstanding)</span>
+                            </div>
+                            <h3 class="cert-title">Android Developer Virtual Internship</h3>
+                            <p class="cert-desc">
+                                A 10-week intensive program focusing on mobile application architecture and development. Earned an 'O' (Outstanding) grade for mastering Android development fundamentals, including designing intuitive user interfaces, managing core application logic, and utilizing modern development tools to build robust, user-centric mobile applications.
+                            </p>
+                        </div>
+                        <div class="cert-actions">
+                            <button class="btn btn-primary btn-sm preview-cert-btn" data-pdf="Android developer virtual internship.pdf" data-title="Android Developer Virtual Internship Certificate">
+                                <span>Preview</span>
+                                <span aria-hidden="true">👁️</span>
+                            </button>
+                            <a href="Android developer virtual internship.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                                <span>Open PDF</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Python Fullstack Developer Internship</h3>
-                <p>Certificate from AICTE/EduSkills.</p><br>
-                <p>A 10-week intensive program focusing on <b>full-stack web architecture</b>. Earned an '<b>E</b>' (Excellent) grade for mastering both front-end (<I>Fundementals</I>) and back-end technologies using Python to design, develop, and deploy dynamic, data-driven web applications.</p>
-                <a href="PythonFullStackDevelopment.pdf" class="link-btn" target="_blank">Open Certificate</a>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Featured Code</span>
+                    <h2 class="section-title">Key Projects</h2>
+                    <p class="section-subtitle">Real-world full-stack web applications engineered with secure backends, relational databases, and responsive UIs.</p>
+                </div>
+
+                <div class="projects-grid">
+                    
+                    <!-- Project 1: Employee Leave Management System -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">Employee Leave Management System</h3>
+                            <p class="project-desc">
+                                Developed a robust web application for managing employee leave requests,
+                                approvals, and reporting workflows with a secure multi-role system.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tech-tag">Java</span>
+                                <span class="tech-tag">JDBC</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">HTML &amp; CSS</span>
+                                <span class="tech-tag">Role-Based Access</span>
+                            </div>
+                        </div>
+
+                        <ul class="project-features">
+                            <li>Java backend with JDBC connectivity to MySQL.</li>
+                            <li>Secure login and role-based approval flows.</li>
+                            <li>Responsive HTML interface for employees and admins.</li>
+                        </ul>
+
+                        <div class="project-actions">
+                            <a href="https://github.com/SSAISNEHITH/EMPLOYEE-LEAVE-MANAGEMENT-JAVA" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                                <span>View repository on GitHub</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Student Contact Management System -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">Student Contact Management System</h3>
+                            <p class="project-desc">
+                                Developed a robust CRUD web application for efficiently capturing, tracking, and updating student contact details with an intuitive user interface.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tech-tag">Java Servlets</span>
+                                <span class="tech-tag">JDBC</span>
+                                <span class="tech-tag">Relational DB</span>
+                                <span class="tech-tag">CRUD Architecture</span>
+                                <span class="tech-tag">Responsive UI</span>
+                            </div>
+                        </div>
+
+                        <ul class="project-features">
+                            <li>Java Servlet backend with JDBC connectivity to a relational database.</li>
+                            <li>Full CRUD workflows for adding, updating, and removing student records.</li>
+                            <li>Responsive HTML and CSS interface for clean, intuitive data management.</li>
+                        </ul>
+
+                        <div class="project-actions">
+                            <a href="https://github.com/SSAISNEHITH/STUDENT-DATA-APP-JAVA.git" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                                <span>View repository on GitHub</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
             </div>
-            <div class="project-card">
-                <h3>The Joy of Computing Using Python</h3>
-                <p>Certificate from NPTEL / IIT Madras.</p>
-                <br><p>A comprehensive 12-week certification program focused on <b>foundational Python programming and algorithmic thinking</b>. Achieved an '<b><i>Elite</i></b>' + '<b><i>Silver</i></b>' certification status with a <b>75%</b> consolidated score, demonstrating strong proficiency in computational problem-solving and developing Python-based software solutions.</p>
-                <a href="TheJoyOfComputingWithPython.pdf" class="link-btn" target="_blank">Open Certificate</a>
+        </section>
+
+        <!-- Vibe Coded Projects Section -->
+        <section id="vibe-projects" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">⚡ Next-Gen Innovation</span>
+                    <h2 class="section-title">Vibe Coded Projects</h2>
+                    <p class="section-subtitle">Modern, high-velocity software built with modern tech stacks, rapid-iteration frontend ergonomics, and full-stack connectivity.</p>
+                </div>
+
+                <div class="projects-grid">
+                    
+                    <!-- Vibe Project 1: Wireless Laptop Control with Mobile -->
+                    <div class="vibe-card">
+                        <div class="project-header">
+                            <span class="vibe-badge">⚡ Vibe Coded • Live Release v1.0</span>
+                            <h3 class="project-title">Wireless Laptop Control with Mobile</h3>
+                            <p class="project-desc">
+                                A high-performance remote trackpad and keyboard system that turns any smartphone browser into an intuitive, zero-latency laptop trackpad and media controller over local Wi-Fi.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tech-tag">React 18</span>
+                                <span class="tech-tag">Vite 5</span>
+                                <span class="tech-tag">Tailwind CSS</span>
+                                <span class="tech-tag">Java Backend</span>
+                                <span class="tech-tag">PWA / Touch-Optimized</span>
+                                <span class="tech-tag">Lucide Icons</span>
+                            </div>
+                        </div>
+
+                        <ul class="project-features">
+                            <li><strong>Touch-Optimized Web Client:</strong> Engineered with React 18, Vite, and Tailwind CSS with full PWA gesture handling (touch-none, non-scalable viewport).</li>
+                            <li><strong>Embedded Java Runtime:</strong> Seamlessly bundled into the Java/Spring static resources directory for instant hardware event automation and low-latency mouse/keyboard actions.</li>
+                            <li><strong>Zero Mobile App Install:</strong> Simply connect to the local server host from any smartphone browser without installing third-party apps.</li>
+                        </ul>
+
+                        <div class="project-actions">
+                            <a href="https://github.com/SSAISNEHITH/Laptop-control-with-Mobile/releases" class="btn btn-release" target="_blank" rel="noopener noreferrer">
+                                <span>Download / Releases</span>
+                                <span aria-hidden="true">🚀</span>
+                            </a>
+                            <a href="https://github.com/SSAISNEHITH/Laptop-control-with-Mobile" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                                <span>GitHub Repo</span>
+                                <span aria-hidden="true">🐙</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Vibe Project 2: ThrisualSmartTeach -->
+                    <div class="vibe-card">
+                        <div class="project-header">
+                            <span class="vibe-badge vibe-badge-hot">🔥 Vibe Coded • Live Collaboration</span>
+                            <h3 class="project-title">ThrisualSmartTeach</h3>
+                            <p class="project-desc">
+                                An innovative, cloud-powered interactive digital smartboard platform engineered for modern education, featuring dual-role security, virtual file management, and real-time classroom broadcasting.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tech-tag">Cloud Storage</span>
+                                <span class="tech-tag">Live Streaming</span>
+                                <span class="tech-tag">Dual-Role Auth</span>
+                                <span class="tech-tag">Interactive Smartboard</span>
+                                <span class="tech-tag">QR Code Join</span>
+                                <span class="tech-tag">Real-Time Web</span>
+                            </div>
+                        </div>
+
+                        <ul class="project-features">
+                            <li><strong>Dual Password Security:</strong> Multi-tier authentication with separate credentials for View-Only (students) and Read/Write (instructor) access.</li>
+                            <li><strong>File Explorer &amp; 356-Line Board:</strong> Integrated file manager generating scrollable 356-line boards with shapes, symbols, file embedding, and start/stop markers.</li>
+                            <li><strong>Live Broadcast via QR / Link:</strong> Students join sessions instantly via QR code or direct URL with automatic view-only collaboration.</li>
+                            <li><strong>Cloud-Based Persistence:</strong> Centralized cloud storage for seamless board sync, asset management, and saved sessions.</li>
+                        </ul>
+
+                        <div class="project-actions">
+                            <a href="https://github.com/SSAISNEHITH/ThrisualSmartTeach.git" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                                <span>View repository on GitHub</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Data Analytics with Python</h3>
-                <p>Certificate from NPTEL / IIT Roorkee.</p><br>
-                <p>A comprehensive 12-week certification program focusing on data manipulation, statistical analysis, and visualization. Successfully completed the course, demonstrating practical proficiency in leveraging Python to process complex datasets and extract actionable analytical insights.</p>
-                <a href="DataAnalyticswithPython.pdf" class="link-btn" target="_blank">Open Certificate</a>
+        </section>
+
+        <!-- Coding & Developer Platforms Section -->
+        <section id="platforms" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Profiles &amp; Coding</span>
+                    <h2 class="section-title">Coding &amp; Developer Platforms</h2>
+                    <p class="section-subtitle">Active problem solver on competitive programming and developer ecosystems.</p>
+                </div>
+
+                <div class="platforms-grid">
+                    
+                    <a href="https://github.com/SSAISNEHITH" class="platform-card" target="_blank" rel="noopener noreferrer">
+                        <div class="platform-info">
+                            <div class="platform-icon">🐙</div>
+                            <div>
+                                <h3 class="platform-name">GitHub</h3>
+                                <p class="platform-sub">@SSAISNEHITH</p>
+                            </div>
+                        </div>
+                        <span class="platform-arrow">→</span>
+                    </a>
+
+                    <a href="https://leetcode.com/u/SSAISNEHITH/" class="platform-card" target="_blank" rel="noopener noreferrer">
+                        <div class="platform-info">
+                            <div class="platform-icon">⚡</div>
+                            <div>
+                                <h3 class="platform-name">LeetCode</h3>
+                                <p class="platform-sub">Algorithmic Problem Solving</p>
+                            </div>
+                        </div>
+                        <span class="platform-arrow">→</span>
+                    </a>
+
+                    <a href="https://www.hackerrank.com/profile/saisnehith4509" class="platform-card" target="_blank" rel="noopener noreferrer">
+                        <div class="platform-info">
+                            <div class="platform-icon">🎯</div>
+                            <div>
+                                <h3 class="platform-name">HackerRank</h3>
+                                <p class="platform-sub">Skills &amp; Domain Practice</p>
+                            </div>
+                        </div>
+                        <span class="platform-arrow">→</span>
+                    </a>
+
+                    <a href="https://www.codechef.com/users/saisnehith4509" class="platform-card" target="_blank" rel="noopener noreferrer">
+                        <div class="platform-info">
+                            <div class="platform-icon">👨‍🍳</div>
+                            <div>
+                                <h3 class="platform-name">CodeChef</h3>
+                                <p class="platform-sub">Contests &amp; Ratings</p>
+                            </div>
+                        </div>
+                        <span class="platform-arrow">→</span>
+                    </a>
+
+                </div>
             </div>
-             <div class="project-card">
-                <h3>Employability Skill Job Ready Virtual Internship</h3>
-                <p>Certificate from AICTE/EduSkills & Wadhwani Foundation.</p>
-                <br><p>A 10-week intensive program focused on <b>Essential Workplace Readiness and Professional development</b>. Earned an '<b>O</b>' (<i>Outstanding</i>) grade for mastering <i>core employability skills, including effective corporate communication, problem-solving, teamwork, and professional etiquette, demonstrating strong preparedness for industry roles</i>.</p>
-                <a href="Employability SkillJob Ready Virtual Internship.pdf" class="link-btn" target="_blank">Open Certificate</a>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Let's Connect</span>
+                    <h2 class="section-title">Contact</h2>
+                    <p class="section-subtitle">Feel free to reach out for software development roles, internships, collaboration, or any queries.</p>
+                </div>
+
+                <div class="contact-container">
+                    
+                    <!-- Left: Direct Contact Info Cards with 1-Click Copy -->
+                    <div class="contact-info-list">
+                        
+                        <div class="contact-card">
+                            <div class="contact-details">
+                                <div class="contact-icon-box">✉️</div>
+                                <div>
+                                    <div class="contact-label">Email Address</div>
+                                    <a href="mailto:saisnehith4509@gmail.com" class="contact-value">saisnehith4509@gmail.com</a>
+                                </div>
+                            </div>
+                            <button class="copy-btn" data-copy="saisnehith4509@gmail.com" data-label="Email" title="Copy email address">
+                                <span>Copy</span>
+                                <span aria-hidden="true">📋</span>
+                            </button>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-details">
+                                <div class="contact-icon-box">📞</div>
+                                <div>
+                                    <div class="contact-label">Phone Number</div>
+                                    <a href="tel:+919392150455" class="contact-value">+91 9392150455</a>
+                                </div>
+                            </div>
+                            <button class="copy-btn" data-copy="+91 9392150455" data-label="Phone number" title="Copy phone number">
+                                <span>Copy</span>
+                                <span aria-hidden="true">📋</span>
+                            </button>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-details">
+                                <div class="contact-icon-box">💼</div>
+                                <div>
+                                    <div class="contact-label">LinkedIn Profile</div>
+                                    <a href="https://www.linkedin.com/in/sai-snehith-40490a400/" class="contact-value" target="_blank" rel="noopener noreferrer">sai-snehith-40490a400</a>
+                                </div>
+                            </div>
+                            <a href="https://www.linkedin.com/in/sai-snehith-40490a400/" class="copy-btn" target="_blank" rel="noopener noreferrer">
+                                <span>Open</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- Right: Quick Direct Contact Message Form -->
+                    <div class="contact-form-card">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="senderName" class="form-label">Your Name</label>
+                                <input type="text" id="senderName" class="form-control" placeholder="e.g. Alex Johnson" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="senderEmail" class="form-label">Your Email</label>
+                                <input type="email" id="senderEmail" class="form-control" placeholder="e.g. alex@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="senderSubject" class="form-label">Subject</label>
+                                <input type="text" id="senderSubject" class="form-control" placeholder="Internship Inquiry / Project Collaboration">
+                            </div>
+                            <div class="form-group">
+                                <label for="senderMessage" class="form-label">Message</label>
+                                <textarea id="senderMessage" class="form-control" placeholder="Write your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <span>Send Direct Message</span>
+                                <span aria-hidden="true">🚀</span>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Android Developer Virtual Internship</h3>
-                <p>Certificate from AICTE/EduSkills & Google for Developers.</p>
-                <br><p>A 10-week intensive program focusing on mobile application architecture and development. Earned an 'O' (Outstanding) grade for mastering Android development fundamentals, including designing intuitive user interfaces, managing core application logic, and utilizing modern development tools to build robust, user-centric mobile applications.</p>
-                <a href="Android developer virtual internship.pdf" class="link-btn" target="_blank">Open Certificate</a>
-            </div>
-           
-        </div>
+        </section>
 
-    </section>
+    </main>
 
-    <section id="projects" class="section">
-
-        <h2>Projects</h2>
-
-        <div class="project-grid">
-            <div class="project-card">
-                <h3>Employee Leave Management System</h3>
-                <p>
-                    Developed a robust web application for managing employee leave requests,
-                    approvals, and reporting workflows with a secure multi-role system.
-                </p>
-                <ul class="project-list">
-                    <li>Java backend with JDBC connectivity to MySQL.</li>
-                    <li>Secure login and role-based approval flows.</li>
-                    <li>Responsive HTML interface for employees and admins.</li>
-                </ul>
-                <a href="https://github.com/SSAISNEHITH/EMPLOYEE-LEAVE-MANAGEMENT-JAVA" class="btn" target="_blank">View repository on GitHub</a>
-            </div>
-        </div>
-        <div class="project-grid">
-            <div class="project-card">
-                <h3>Student Contact Management System</h3>
-                <p>
-                    Developed a robust CRUD web application for efficiently capturing, tracking, and updating student contact details with an intuitive user interface.
-                </p>
-                <ul class="project-list">
-                    <li>Java Servlet backend with JDBC connectivity to a relational database..</li>
-                    <li>Full CRUD workflows for adding, updating, and removing student records.</li>
-                    <li>Responsive HTML and CSS interface for clean, intuitive data management.</li>
-                </ul>
-                <a href="https://github.com/SSAISNEHITH/STUDENT-DATA-APP-JAVA.git" class="btn" target="_blank">View repository on GitHub</a>
-            </div>
-        </div>
-
-    </section>
-
-    <section id="platforms" class="section">
-
-        <h2>Coding & Developer Platforms</h2>
-
-        <div class="contact-grid">
-            <div class="contact-item"><a href="https://github.com/SSAISNEHITH" target="_blank">GitHub</a></div>
-            <div class="contact-item"><a href="https://leetcode.com/u/SSAISNEHITH/" target="_blank">LeetCode</a></div>
-            <div class="contact-item"><a href="https://www.hackerrank.com/profile/saisnehith4509" target="_blank">HackerRank</a></div>
-            <div class="contact-item"><a href="https://www.codechef.com/users/saisnehith4509" target="_blank">CodeChef</a></div>
-        </div>
-
-    </section>
-
-    <section id="contact" class="section">
-
-        <h2>Contact</h2>
-
-        <div class="contact-grid">
-            <div class="contact-item">Email: <span>saisnehith4509@gmail.com</span></div>
-            <div class="contact-item">Phone: <span>+91 9392150455</span></div>
-            <div class="contact-item"><a href="https://www.linkedin.com/in/sai-snehith-40490a400/" target="_blank">LinkedIn</a></div>
-        </div>
-
-    </section>
-
+    <!-- Footer -->
     <footer>
-        <p>Thank you for visiting my portfolio — your time and interest are truly appreciated.</p>
-        <p>© 2026 S SAI SNEHITH | Portfolio</p>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-appreciation">Thank you for visiting my portfolio — your time and interest are truly appreciated.</p>
+                <p class="footer-copy">© 2026 S SAI SNEHITH | Portfolio • Engineered for Performance &amp; Accessibility</p>
+            </div>
+        </div>
     </footer>
 
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        ↑
+    </button>
+
+    <!-- Certificate Preview Modal Lightbox -->
+    <div id="certModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Certificate Preview</h3>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <a id="modalDownload" href="#" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                        <span>Open in New Tab</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <button id="modalCloseBtn" class="modal-close-btn" aria-label="Close modal">✕</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <iframe id="modalIframe" class="modal-iframe" src="" title="Certificate Document Viewer"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
     <script src="script.js"></script>
 
 </body>
