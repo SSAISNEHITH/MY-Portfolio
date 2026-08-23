@@ -27,10 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 8. Interactive 3D Profile Card Tilt Effect
   initProfileTilt();
 
-  // 9. Interactive Contact Form Handler
-  initContactForm();
-
-  // 10. Back to Top Button
+  // 9. Back to Top Button
   initBackToTop();
 });
 
@@ -385,37 +382,7 @@ function initProfileTilt() {
 }
 
 /* --------------------------------------------------------------------------
-   9. Contact Form Logic
-   -------------------------------------------------------------------------- */
-function initContactForm() {
-  const form = document.getElementById('contactForm');
-  if (!form) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('senderName')?.value || '';
-    const email = document.getElementById('senderEmail')?.value || '';
-    const subject = document.getElementById('senderSubject')?.value || 'Portfolio Contact from ' + name;
-    const message = document.getElementById('senderMessage')?.value || '';
-
-    if (!name || !email || !message) {
-      showToast('⚠️ Please fill out all required fields.');
-      return;
-    }
-
-    const mailtoUrl = `mailto:saisnehith4509@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-    )}`;
-
-    showToast('🚀 Opening your email client to send message...');
-    setTimeout(() => {
-      window.location.href = mailtoUrl;
-    }, 600);
-  });
-}
-
-/* --------------------------------------------------------------------------
-   10. Back to Top Button
+   9. Back to Top Button
    -------------------------------------------------------------------------- */
 function initBackToTop() {
   const backToTopBtn = document.getElementById('backToTop');
