@@ -29,6 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 9. Back to Top Button
   initBackToTop();
+
+  // 10. Circular Scroll Experience (Right Docked Portrait + Left Circular Dial)
+  initCircularScrollExperience();
 });
 
 /* --------------------------------------------------------------------------
@@ -73,7 +76,6 @@ function initDynamicTyping() {
     'Java Developer',
     'Full Stack Enthusiast',
     'Problem Solver',
-    'Data Analytics Learner',
     'Tech Innovator'
   ];
 
@@ -402,4 +404,177 @@ function initBackToTop() {
       behavior: 'smooth'
     });
   });
+}
+
+/* --------------------------------------------------------------------------
+   10. Circular Scroll Experience (Left Arc Dial + Right Docked Portrait)
+   -------------------------------------------------------------------------- */
+function initCircularScrollExperience() {
+  const rail = document.getElementById('circularRail');
+  const dial = document.getElementById('circularDial');
+  const dock = document.getElementById('dockProfile');
+  const ringFill = document.getElementById('dockRingFill');
+  const dockIndex = document.getElementById('dockIndex');
+  const dockLabel = document.getElementById('dockLabel');
+  const heroProfile = document.getElementById('heroProfile');
+  const heroSection = document.getElementById('home');
+
+  const sectionDefs = [
+    { id: 'home', label: 'Home', icon: '⌂' },
+    { id: 'about', label: 'About', icon: '◉' },
+    { id: 'skills', label: 'Skills', icon: '⚙' },
+    { id: 'education', label: 'Education', icon: '✦' },
+    { id: 'certificates', label: 'Certificates', icon: '◈' },
+    { id: 'projects', label: 'Projects', icon: '⌘' },
+    { id: 'vibe-projects', label: 'Vibe Coded', icon: '⚡' },
+    { id: 'platforms', label: 'Platforms', icon: '◎' },
+    { id: 'contact', label: 'Contact', icon: '✉' }
+  ];
+
+  const sections = sectionDefs
+    .map(def => ({ ...def, el: document.getElementById(def.id) }))
+    .filter(item => item.el);
+
+  if (!sections.length || !dial || !rail || !dock) return;
+
+  // Build circular dial nodes positioned around a true circle
+  const stepAngle = 26; // degrees between each item along the circular arc
+  const nodes = sections.map((sec, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dial-item';
+    btn.setAttribute('data-section', sec.id);
+    btn.setAttribute('aria-label', `Jump to ${sec.label}`);
+    btn.innerHTML = `<span class="dial-dot" aria-hidden="true">${sec.icon}</span><span class="dial-text">${sec.label}</span>`;
+    btn.addEventListener('click', () => {
+      sec.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    dial.appendChild(btn);
+    return { btn, idx };
+  });
+
+  // Right docked portrait clicks back to top
+  dock.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // SVG progress circle setup
+  const radius = 54;
+  const circumference = 2 * Math.PI * radius;
+  if (ringFill) {
+    ringFill.style.strokeDasharray = `${circumference}`;
+    ringFill.style.strokeDashoffset = `${circumference}`;
+  }
+
+  let activeIdx = 0;
+
+  function positionDial(targetIdx) {
+    const radiusPx = 96; // matches .circular-rail-arc radius (192px / 2)
+    nodes.forEach(({ btn, idx }) => {
+      const delta = idx - targetIdx;
+      const angleDeg = delta * stepAngle;
+      const angleRad = (angleDeg * Math.PI) / 180;
+      const x = Math.cos(angleRad) * radiusPx;
+      const y = Math.sin(angleRad) * radiusPx;
+      const absDelta = Math.abs(delta);
+      const scale = Math.max(0.72, 1 - absDelta * 0.12);
+      const opacity = absDelta > 2 ? 0 : Math.max(0.32, 1 - absDelta * 0.3);
+
+      btn.style.transform = `translate3d(${x - 19}px, ${y}px, 0) scale(${scale})`;
+      btn.style.opacity = `${opacity}`;
+      btn.style.pointerEvents = absDelta > 2 ? 'none' : 'auto';
+      btn.classList.toggle('active', idx === targetIdx);
+    });
+  }
+
+  function updateScrollState() {
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+    const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+    // Update circular progress ring on docked portrait
+    if (ringFill) {
+      ringFill.style.strokeDashoffset = `${circumference * (1 - progress)}`;
+    }
+
+    // Subtle right-ward glide on hero profile as user scrolls out of hero
+    const heroHeight = heroSection ? heroSection.offsetHeight : window.innerHeight;
+    const heroRatio = Math.min(1, Math.max(0, scrollY / (heroHeight * 0.8)));
+    if (heroProfile && window.innerWidth >= 1180) {
+      const shiftX = heroRatio * 140;
+      const scale = 1 - heroRatio * 0.35;
+      const opacity = Math.max(0, 1 - heroRatio * 1.15);
+      heroProfile.style.transform = `translate3d(${shiftX}px, ${heroRatio * -24}px, 0) scale(${scale})`;
+      heroProfile.style.opacity = `${opacity}`;
+    } else if (heroProfile) {
+      heroProfile.style.transform = '';
+      heroProfile.style.opacity = '';
+    }
+
+    // Dock the circular rail & rightmost profile once past hero
+    const isDocked = scrollY > heroHeight * 0.48;
+    rail.classList.toggle('visible', isDocked);
+    dock.classList.toggle('visible', isDocked);
+    document.body.classList.toggle('scroll-docked', isDocked);
+
+    // Determine active section
+    const probeY = scrollY + window.innerHeight * 0.38;
+    let newIdx = 0;
+    sections.forEach((sec, idx) => {
+      if (probeY >= sec.el.offsetTop) {
+        newIdx = idx;
+      }
+    });
+
+    if (newIdx !== activeIdx) {
+      activeIdx = newIdx;
+      positionDial(activeIdx);
+      const sec = sections[activeIdx];
+      if (dockIndex) {
+        dockIndex.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(sections.length).padStart(2, '0')}`;
+      }
+      if (dockLabel) {
+        dockLabel.classList.remove('swap');
+        void dockLabel.offsetWidth; // trigger re-animation
+        dockLabel.textContent = sec.label;
+        dockLabel.classList.add('swap');
+      }
+    }
+  }
+
+  // Initial circular positioning + scroll reveal observer
+  positionDial(0);
+  updateScrollState();
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateScrollState();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    updateScrollState();
+  }, { passive: true });
+
+  // Graceful circular entrance reveal for sections below the hero
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const contentSections = document.querySelectorAll('main .section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
+
+    contentSections.forEach(sec => {
+      sec.classList.add('arc-reveal');
+      observer.observe(sec);
+    });
+  }
 }
