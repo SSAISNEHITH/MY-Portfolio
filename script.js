@@ -4,30 +4,68 @@
  */
 
 (() => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  const prefersReducedMotion = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false;
+  const isFinePointer = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(pointer: fine)').matches
+    : false;
 
-  // Opt-in reveal styling only when JS is active and motion is allowed
-  if (!prefersReducedMotion) {
-    document.documentElement.classList.add('js-motion');
+  function storageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    initThemeEngine();
-    initIntroCurtain();
-    initRibbonCanvases();
-    initCustomCursor();
-    initDynamicTyping();
-    initScrollChrome();
-    initNavigation();
-    initProjectFilters();
-    initSkillsFilter();
-    initProjectTiltAndSheen();
-    initMagneticButtons();
-    initCertificateModal();
-    initCopyButtons();
-    initBackToTop();
-    initMotionChoreography();
+  function storageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_) {
+      // Ignore storage errors in restricted browsing modes
+    }
+  }
+
+  function safeInit(name, fn) {
+    try {
+      fn();
+    } catch (err) {
+      if (window.console && typeof window.console.warn === 'function') {
+        window.console.warn(`[portfolio] ${name} init skipped:`, err);
+      }
+    }
+  }
+
+  function onReady(fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn, { once: true });
+    } else {
+      fn();
+    }
+  }
+
+  onReady(() => {
+    // Only opt into js-motion if IntersectionObserver is available; otherwise keep everything visible
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-motion');
+    }
+
+    safeInit('theme', initThemeEngine);
+    safeInit('introCurtain', initIntroCurtain);
+    safeInit('ribbonCanvases', initRibbonCanvases);
+    safeInit('customCursor', initCustomCursor);
+    safeInit('dynamicTyping', initDynamicTyping);
+    safeInit('scrollChrome', initScrollChrome);
+    safeInit('navigation', initNavigation);
+    safeInit('projectFilters', initProjectFilters);
+    safeInit('skillsFilter', initSkillsFilter);
+    safeInit('projectTilt', initProjectTiltAndSheen);
+    safeInit('magneticButtons', initMagneticButtons);
+    safeInit('certificateModal', initCertificateModal);
+    safeInit('copyButtons', initCopyButtons);
+    safeInit('backToTop', initBackToTop);
+    safeInit('motionChoreography', initMotionChoreography);
   });
 
   /* ------------------------------------------------------------------------
@@ -35,7 +73,7 @@
      ------------------------------------------------------------------------ */
   function initThemeEngine() {
     const toggleBtn = document.getElementById('themeToggle');
-    const saved = localStorage.getItem('saisnehith_theme');
+    const saved = storageGet('saisnehith_theme');
     const active = saved === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', active);
     updateThemeMeta(toggleBtn, active);
@@ -45,7 +83,7 @@
       const current = document.documentElement.getAttribute('data-theme');
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('saisnehith_theme', next);
+      storageSet('saisnehith_theme', next);
       updateThemeMeta(toggleBtn, next);
       showToast(`Switched to ${next === 'dark' ? 'Obsidian Amber' : 'Warm Alabaster'} mode`);
     });
@@ -71,6 +109,7 @@
 
     if (prefersReducedMotion) {
       curtain.classList.add('dismissed');
+      curtain.style.display = 'none';
       revealHeroElements();
       return;
     }
@@ -78,7 +117,15 @@
     window.setTimeout(() => {
       curtain.classList.add('dismissed');
       revealHeroElements();
+      window.setTimeout(() => {
+        curtain.style.display = 'none';
+      }, 900);
     }, 880);
+
+    // Failsafe in case animation/transition timing is throttled
+    window.setTimeout(() => {
+      revealHeroElements();
+    }, 1800);
   }
 
   function revealHeroElements() {
@@ -181,13 +228,6 @@
         points.push({ x, y });
       }
 
-      const grad = ctx.createLinearGradient(0, 0, width, height * 0.2);
-      grad.addColorStop(0, `rgba(${rb.color}, 0)`);
-      grad.addColorStop(0.18, `rgba(${rb.color}, ${rb.alpha * 0.65})`);
-      grad.addColorStop(0.5, `rgba(${rb.color}, ${rb.alpha})`);
-      grad.addColorStop(0.82, `rgba(${rb.color}, ${rb.alpha * 0.65})`);
-      grad.addColorStop(1, `rgba(${rb.color}, 0)`);
-
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(points[0].x, points[0].y);
@@ -197,11 +237,42 @@
         ctx.quadraticCurveTo(points[i].x, points[i].y, midX, midY);
       }
       ctx.lineCap = 'round';
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = rb.width;
+      ctx.lineJoin = 'round';
       ctx.globalCompositeOperation = 'lighter';
-      ctx.filter = rb.width > 30 ? 'blur(26px)' : rb.width > 12 ? 'blur(8px)' : 'none';
-      ctx.stroke();
+
+      // Layered soft-glow strokes replace ctx.filter blur() for consistent,
+      // GPU-safe performance across Chrome (with or without hardware accel),
+      // Edge, Firefox, Safari, and mobile browsers.
+      const passes = rb.width > 30
+        ? [
+            { widthScale: 1.85, alphaScale: 0.10 },
+            { widthScale: 1.32, alphaScale: 0.16 },
+            { widthScale: 0.86, alphaScale: 0.28 },
+            { widthScale: 0.44, alphaScale: 0.42 }
+          ]
+        : rb.width > 12
+          ? [
+              { widthScale: 1.9, alphaScale: 0.18 },
+              { widthScale: 1.15, alphaScale: 0.36 },
+              { widthScale: 0.55, alphaScale: 0.58 }
+            ]
+          : [
+              { widthScale: 2.2, alphaScale: 0.26 },
+              { widthScale: 1, alphaScale: 1 }
+            ];
+
+      for (const pass of passes) {
+        const passAlpha = rb.alpha * pass.alphaScale;
+        const passGrad = ctx.createLinearGradient(0, 0, width, height * 0.2);
+        passGrad.addColorStop(0, `rgba(${rb.color}, 0)`);
+        passGrad.addColorStop(0.18, `rgba(${rb.color}, ${passAlpha * 0.65})`);
+        passGrad.addColorStop(0.5, `rgba(${rb.color}, ${passAlpha})`);
+        passGrad.addColorStop(0.82, `rgba(${rb.color}, ${passAlpha * 0.65})`);
+        passGrad.addColorStop(1, `rgba(${rb.color}, 0)`);
+        ctx.strokeStyle = passGrad;
+        ctx.lineWidth = rb.width * pass.widthScale;
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -235,6 +306,7 @@
     }
 
     function renderFrame() {
+      if (width <= 0 || height <= 0) return;
       mouseX += (targetMouseX - mouseX) * 0.04;
       mouseY += (targetMouseY - mouseY) * 0.04;
 
@@ -330,12 +402,12 @@
 
     const interactiveSelector = 'a, button, .production-media, .skill-card, .platform-card, .contact-card';
     document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(interactiveSelector)) {
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest(interactiveSelector)) {
         document.body.classList.add('cursor-hover');
       }
     });
     document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(interactiveSelector)) {
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest(interactiveSelector)) {
         document.body.classList.remove('cursor-hover');
       }
     });
@@ -620,11 +692,13 @@
     });
 
     function openModal(pdf, title) {
+      if (!pdf) return;
+      const safePdfUrl = encodeURI(pdf);
       lastFocused = document.activeElement;
       if (titleEl) titleEl.textContent = title || 'Certificate Preview';
       if (loader) loader.classList.remove('hidden');
-      iframe.src = pdf;
-      if (openNew) openNew.href = pdf;
+      iframe.src = safePdfUrl;
+      if (openNew) openNew.href = safePdfUrl;
       modal.classList.add('open');
       document.body.classList.add('modal-open');
       if (closeBtn) closeBtn.focus();
@@ -784,26 +858,48 @@
       '.reveal-heading, .reveal-fade, .reveal-card, .reveal-stat, .reveal-skill, .reveal-timeline'
     );
 
+    function revealElement(el) {
+      if (el.classList.contains('is-visible')) return;
+      const parent = el.parentElement;
+      const siblings = parent
+        ? Array.from(parent.children).filter((c) => c.classList.contains(el.classList[0]))
+        : [];
+      const idx = Math.max(0, siblings.indexOf(el));
+      el.style.transitionDelay = `${Math.min(idx * 75, 420)}ms`;
+      el.classList.add('is-visible');
+    }
+
+    function revealInOrAboveViewport() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealTargets.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 1.02) {
+          revealElement(el);
+        }
+      });
+    }
+
     // Always attach IntersectionObserver so reveals succeed even without CDN
     if ('IntersectionObserver' in window) {
       const revealObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const el = entry.target;
-            // Subtle stagger based on sibling index
-            const parent = el.parentElement;
-            const siblings = parent
-              ? Array.from(parent.children).filter((c) => c.classList.contains(el.classList[0]))
-              : [];
-            const idx = Math.max(0, siblings.indexOf(el));
-            el.style.transitionDelay = `${Math.min(idx * 75, 420)}ms`;
-            el.classList.add('is-visible');
-            obs.unobserve(el);
+            revealElement(entry.target);
+            obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0.01, rootMargin: '0px 0px -10px 0px' });
 
       revealTargets.forEach((el) => revealObserver.observe(el));
+
+      // Catch elements already in/above viewport (e.g., anchor jump, zoom, short screens)
+      revealInOrAboveViewport();
+      window.addEventListener('scroll', revealInOrAboveViewport, { passive: true });
+      window.addEventListener('load', () => {
+        revealInOrAboveViewport();
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
     } else {
       revealTargets.forEach((el) => el.classList.add('is-visible'));
     }
